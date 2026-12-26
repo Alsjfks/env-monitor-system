@@ -1,0 +1,95 @@
+# Git 协作记录与 GitHub 协作说明
+
+## 1. 本机版本库配置
+
+```bash
+cd env_monitor_system
+git init -b main
+git config user.name  "Python Experiment Team"
+git config user.email "team@example.local"
+git config core.quotepath false      # 让 git log/status 正常显示中文文件名
+```
+
+## 2. 分支模型
+
+| 分支 | 用途 | 合并方式 |
+| --- | --- | --- |
+| `main` | 稳定主线，随时可运行、测试通过 | — |
+| `feature/data-cleaning` | 数据加载与清洗模块 + 原始模拟数据 | merge --no-ff |
+| `feature/analysis` | 统计分析模块 + 单元测试 | merge --no-ff |
+| `feature/visualization` | 可视化模块 | merge --no-ff |
+| `feature/report` | 运行输出、项目报告与本文档 | merge --no-ff |
+| `feature/docs-update` | 文档更新（用于演示冲突产生与解决） | merge（人工解决冲突后提交） |
+
+## 3. 典型命令
+
+```bash
+# 基本命令：状态、暂存、提交、查看历史
+git status
+git add <文件>
+git commit -m "feat: 添加数据清洗模块"
+git log --oneline --graph --all --decorate
+git diff
+
+# 分支与合并
+git switch -c feature/data-cleaning      # 新建并切换到功能分支
+git switch main
+git merge --no-ff feature/data-cleaning -m "merge: 合并数据清洗分支"
+git branch -d feature/data-cleaning      # 合并后删除已合并分支
+
+# 远程协作（在 GitHub 创建团队仓库后执行）
+git remote add origin https://github.com/<组织或账号>/env-monitor-system.git
+git push -u origin main
+git push -u origin feature/analysis
+```
+
+## 4. 冲突产生的原因与解决过程（README.md）
+
+1. `main` 上把 README「优化建议」第 1 条改为「**数据源真实化与自动化**：接入真实空气质量发布平台 API」。
+2. `feature/docs-update` 从较早的 `main` 切出，把同一行改为「**数据来源**：优先接入城市空气质量实时发布平台」。
+3. 在 `main` 执行 `git merge feature/docs-update`：
+   ```
+   CONFLICT (content): Merge conflict in README.md
+   Automatic merge failed; fix conflicts and then commit the result.
+   ```
+4. `git status` 显示 `both modified: README.md`，打开文件看到冲突标记：
+   ```
+   <<<<<<< HEAD
+   1. 数据源真实化与自动化：...
+   =======
+   1. 数据来源：优先接入城市空气质量实时发布平台...
+   >>>>>>> feature/docs-update
+   ```
+5. 人工合并为一条兼顾双方意思的文字，删除 `<<<<<<<`、`=======`、`>>>>>>>` 标记；
+6. `git add README.md` → `git commit -m "merge: 解决 README 分支冲突"`；
+7. `git log --oneline --graph --all` 确认合并提交存在，`git status` 显示 working tree clean。
+
+## 5. GitHub 团队协作流程（Pull Request / Code Review）
+
+> 受实验环境限制，以下远程步骤未实际执行（无 GitHub 团队账号/令牌）；本机已完整演练分支、合并与冲突解决。
+
+1. **创建团队仓库**：由队长在 GitHub 新建组织/仓库 `env-monitor-system`（可私有），邀请成员为 Collaborators；添加 `.gitignore`（Python 模板）与 README。
+2. **克隆与分支**：成员 `git clone <url>`；每个需求从 `main` 切出 `feature/<功能>` 分支开发，禁止直接向 `main` 推送。
+3. **小步提交**：提交信息遵循 `feat/fix/docs/test/chore` 前缀，一次提交只做一件事。
+4. **推送并发起 Pull Request**：`git push -u origin feature/<功能>`，在 GitHub 上点击 *Compare & pull request*，填写：
+   - 变更目的与关联 Issue；
+   - 变更内容清单；
+   - 自测结果（`python main.py` 正常、`python -m unittest` 6/6 通过）；
+   - 截图/图表（如适用）。
+5. **Code Review**：至少 1 名队友在 Files changed 里逐行评论；作者修改后重新 push，Reviewer 点击 *Approve*。
+6. **合并**：检查 CI（可选 GitHub Actions）通过后，使用 *Squash and merge* 或 *Create a merge commit* 合并；删除功能分支。
+7. **分支保护**：Settings → Branches → 保护 `main`：Require PR、Require review、Require status checks。
+8. **同步主干**：合并后成员 `git switch main && git pull`，再开新分支，避免长时间偏离主干产生冲突。
+
+### PR 审查清单（Code Review Checklist）
+
+- [ ] 代码能在干净环境按 README 运行，测试全部通过
+- [ ] 函数职责单一、命名清晰，有必要的注释与文档字符串
+- [ ] 没有硬编码的绝对路径与提交进仓库的临时文件（`.gitignore` 生效）
+- [ ] 对缺失值、异常值、除零等边界情况有处理
+- [ ] 新增图表/输出能由脚本复现，报告中的数字与输出一致
+- [ ] 提交信息规范、分支命名规范
+
+## 6. 本次提交记录
+
+见同目录 `git_history.txt`（`git log --graph --oneline --all --decorate` 的输出）以及 `git_log_full.txt`（含每次提交的文件变更统计）。
