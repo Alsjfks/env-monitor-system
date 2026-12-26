@@ -1,0 +1,59 @@
+*   f6459f2 2026-12-26 Python Experiment Team  merge: 解决 README 分支冲突
+|\  
+| * c6fd532 2026-12-26 Python Experiment Team  docs: 补充数据来源优化建议| | 
+| |  README.md | 2 +-
+| |  1 file changed, 1 insertion(+), 1 deletion(-)
+
+* | 0b40631 2026-12-26 Python Experiment Team  docs: 细化 README 优化建议第 1 条
+|/  |   
+|    README.md | 2 +-
+|    1 file changed, 1 insertion(+), 1 deletion(-)
+
+*   879033a 2026-12-26 Python Experiment Team  merge: 合并报告与输出分支 feature/report
+|\  
+| * c045d54 2026-12-26 Python Experiment Team  docs: 添加主入口、分析输出、项目报告与 Git 协作记录
+|/  |   
+|    docs/Git协作记录.md            |  95 +++++++++++++
+|    main.py                        |  72 ++++++++++
+|    outputs/air_quality_clean.csv  | 271 +++++++++++++++++++++++++++++++++++++
+|    outputs/chart_city_compare.png | Bin 0 -> 42988 bytes
+|    outputs/chart_correlation.png  | Bin 0 -> 107864 bytes
+|    outputs/chart_daily_aqi.png    | Bin 0 -> 214316 bytes
+|    outputs/chart_monthly_aqi.png  | Bin 0 -> 55803 bytes
+|    outputs/city_summary.csv       |   4 +
+|    outputs/correlation.csv        |   9 ++
+|    outputs/monthly_aqi.csv        |   4 +
+|    outputs/summary.json           | 100 ++++++++++++++
+|    reports/项目报告.md            | 118 ++++++++++++++++
+|    12 files changed, 673 insertions(+)
+
+*   e8fc6dc 2026-12-26 Python Experiment Team  merge: 合并可视化分支 feature/visualization
+|\  
+| * 6826d5d 2026-12-26 Python Experiment Team  feat: 添加可视化模块（4 张图表）
+|/  |   
+|    src/visualizer.py | 94 +++++++++++++++++++++++++++++++++++++++++++++++++++
+|    1 file changed, 94 insertions(+)
+
+*   b590c38 2026-12-26 Python Experiment Team  merge: 合并统计分析分支 feature/analysis
+|\  
+| * b1a68e2 2026-12-26 Python Experiment Team  feat: 添加统计分析模块与单元测试
+|/  |   
+|    src/analyzer.py    | 56 +++++++++++++++++++++++++++++++
+|    tests/test_core.py | 89 ++++++++++++++++++++++++++++++++++++++++++++++++++
+|    2 files changed, 145 insertions(+)
+
+*   58746a7 2026-12-26 Python Experiment Team  merge: 合并数据清洗分支 feature/data-cleaning
+|\  
+| * 48c0dcd 2026-12-26 Python Experiment Team  feat: 添加数据加载、清洗模块与原始模拟数据
+|/  |   
+|    data/raw/air_quality.csv | 276 +++++++++++++++++++++++++++++++++++++++++++
+|    src/cleaner.py           |  53 +++++++++
+|    src/loader.py            |   8 ++
+|    3 files changed, 337 insertions(+)
+
+* 7a193be 2026-12-26 Python Experiment Team  chore: 初始化项目结构、需求说明与模拟数据生成脚本  
+   .gitignore          |  4 +++
+   README.md           | 82 +++++++++++++++++++++++++++++++++++++++++++++++++++
+   requirements.txt    |  3 ++
+   scripts/gen_data.py | 79 +++++++++++++++++++++++++++++++++++++++++++++++++
+   4 files changed, 168 insertions(+)
