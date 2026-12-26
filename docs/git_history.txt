@@ -1,4 +1,6 @@
-*   f6459f2 (HEAD -> main) merge: 解决 README 分支冲突
+* 54a5c97 (HEAD -> main) docs: 生成项目报告 Word 版
+* 57ed65c docs: 导出 Git 提交历史记录
+*   f6459f2 merge: 解决 README 分支冲突
 |\  
 | * c6fd532 docs: 补充数据来源优化建议
 * | 0b40631 docs: 细化 README 优化建议第 1 条
