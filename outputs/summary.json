@@ -1,0 +1,100 @@
+{
+  "clean_report": {
+    "raw_rows": 275,
+    "bad_date": 0,
+    "duplicates_removed": 5,
+    "abnormal_values": 6,
+    "missing_cells_filled": 23,
+    "clean_rows": 270,
+    "days": 90,
+    "cities": [
+      "上海",
+      "北京",
+      "广州"
+    ]
+  },
+  "city_summary": [
+    {
+      "city": "广州",
+      "avg_aqi": 45.6,
+      "avg_pm25": 25.2,
+      "avg_pm10": 50.1,
+      "max_aqi": 89,
+      "good_day_ratio": 100.0,
+      "heavy_pollution_days": 0
+    },
+    {
+      "city": "上海",
+      "avg_aqi": 57.1,
+      "avg_pm25": 34.9,
+      "avg_pm10": 65.8,
+      "max_aqi": 97,
+      "good_day_ratio": 100.0,
+      "heavy_pollution_days": 0
+    },
+    {
+      "city": "北京",
+      "avg_aqi": 76.4,
+      "avg_pm25": 53.5,
+      "avg_pm10": 96.3,
+      "max_aqi": 117,
+      "good_day_ratio": 94.4,
+      "heavy_pollution_days": 0
+    }
+  ],
+  "monthly_aqi": [
+    {
+      "month": "2026-09",
+      "上海": 56.2,
+      "北京": 66.6,
+      "广州": 44.3
+    },
+    {
+      "month": "2026-10",
+      "上海": 59.7,
+      "北京": 80.3,
+      "广州": 46.8
+    },
+    {
+      "month": "2026-11",
+      "上海": 55.1,
+      "北京": 82.3,
+      "广州": 45.6
+    }
+  ],
+  "trend_30days": {
+    "上海": {
+      "slope_per_day": -0.014,
+      "slope_per_30days": -0.43
+    },
+    "北京": {
+      "slope_per_day": 0.255,
+      "slope_per_30days": 7.65
+    },
+    "广州": {
+      "slope_per_day": 0.041,
+      "slope_per_30days": 1.24
+    }
+  },
+  "best_worst": {
+    "best_day": {
+      "date": "2026-09-17",
+      "city": "广州",
+      "aqi": 15
+    },
+    "worst_day": {
+      "date": "2026-10-21",
+      "city": "北京",
+      "aqi": 117
+    }
+  },
+  "corr_pm25_pm10": 0.921,
+  "corr_pm25_aqi": 0.944,
+  "corr_pm25_visibility_note": "相关系数仅反映线性相关，不代表因果关系；数据为模拟数据",
+  "charts": [
+    "chart_monthly_aqi.png",
+    "chart_city_compare.png",
+    "chart_correlation.png",
+    "chart_daily_aqi.png"
+  ]
+}
