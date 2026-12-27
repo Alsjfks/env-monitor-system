@@ -115,3 +115,12 @@ python -m unittest discover -s tests -v                    # 单元测试：Ran 
 4. **增加预测与预警**：基于小时数据构建 ARIMA / Prophet / LSTM 等模型预测未来 24–72 小时 AQI，并对重污染过程提前预警；
 5. **工程化**：城市/站点列表、时间范围、插值上限、阈值做成配置文件；增加日志与命令行参数；补充更多单元测试（当前 7 个）；
 6. **协作流程**：GitHub 上设置 `main` 分支保护、PR 至少 1 人 Review、Issue 拆分任务，并接入 GitHub Actions 自动运行测试。
+
+
+## 数据口径复核记录（Code Review 演练）
+
+> 本节由本地模拟的队友 B 在 `feature/data-dictionary` 分支补充，用于演练 Push → Pull Request → Code Review → Merge 流程（本机裸仓库模拟远程，非真实 GitHub 协作）。
+
+- 复核对象：README「核心结论」与 `outputs/` 实际输出的一致性。
+- 复核结果：6 个站点平均 AQI（定陵 91.9 … 东四 115.7）、2014→2016 年均 AQI 与斜率、PM2.5–PM10 相关系数 0.916，均与 `outputs/station_summary.csv`、`yearly_aqi.csv`、`correlation.csv` 一致。
+- 复核意见：数据与报告一致、单元测试 7/7 通过，同意合并；建议后续按 HJ 633—2012 补齐 O3/NO2/SO2/CO 分指数（已列入优化建议）。
