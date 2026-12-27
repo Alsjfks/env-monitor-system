@@ -115,3 +115,11 @@ git push -u origin feature/analysis
 - 清理与同步：克隆中 `git switch main && git pull` 同步合并结果，`git push origin --delete feature/data-dictionary` 删除远程功能分支，`git fetch --prune` 后远程只剩 `origin/main`。
 
 > 必须说明：这是**本机裸仓库模拟远程**的流程演练，不是真实 GitHub 协作；没有 GitHub 网页上的 Pull Request、队友在线 Review 或分支保护。GitHub 上的对应操作即：Push 功能分支后在网页发起 PR、Reviewer 在 Files changed 评论并 Approve、点击 Merge，再 Delete branch。
+
+## 9. 真实 GitHub 仓库（已上线）
+
+- 仓库地址：**https://github.com/Alsjfks/env-monitor-system**（Public，所有者 Alsjfks），创建日期 2026-12-27；
+- 本地实际项目已把 `origin` 指向 `https://github.com/Alsjfks/env-monitor-system.git`（原本机裸仓库改名为 `local-rehearsal` 保留作演练记录）；
+- 已真实执行 `git push -u origin main`：`* [new branch] main -> main`，本地 `main` 跟踪 `origin/main`，首次推送后远程 `main` 为提交 69f9939（27 次提交历史）；
+- 后续协作：从 `main` 切出功能分支 `feature/github-collaboration-docs`，新增 `.github/pull_request_template.md`、`.github/ISSUE_TEMPLATE/task.md`、`CONTRIBUTING.md` 并在 README 增加仓库链接，提交后 `git push -u origin feature/github-collaboration-docs`，通过 GitHub Pull Request 由真人 Reviewer 审查后合并。PR 及 Review 记录见下文「10. Pull Request 与 Code Review 记录」；
+- 本节起记录真实 GitHub 上的协作事实；第 7、8 节的本机演练仅作为前期流程练习保留。

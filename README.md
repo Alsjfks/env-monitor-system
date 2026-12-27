@@ -1,5 +1,6 @@
 # 环境监测数据分析系统（env_monitor_system）
 
+> GitHub 仓库：**https://github.com/Alsjfks/env-monitor-system** （公开仓库，`main` 为稳定分支；团队协作规范见 [CONTRIBUTING.md](CONTRIBUTING.md)，PR 模板见 `.github/pull_request_template.md`）
 > 《Python 编程基础》实验四 · Git 协作与小型项目开发（真实数据版）
 > 数据来源：UCI Machine Learning Repository · **Beijing Multi-Site Air Quality Data Set**（ID 501，DOI: [10.24432/C5RK5G](https://doi.org/10.24432/C5RK5G)）。北京市 12 个国控空气质量监测站点 2013-03-01 至 2017-02-28 的逐小时监测数据，由北京环境监测中心与气象部门提供。本项目选取其中 **6 个站点**（东四、天坛、奥体中心、昌平、怀柔、定陵），共 **210,384 条**小时记录，原始数据保留真实缺失（38,995 个数值缺失格），未人为注入任何数据。
 
