@@ -1,3 +1,26 @@
+* f7b34c8 2026-12-27 Python Experiment Team  docs: 记录本地裸仓库模拟远程协作演练（clone/push/Review 模拟，非 GitHub）| 
+|  docs/Git协作记录.md           |  12 +++++
+|  docs/git_remote_rehearsal.txt | 114 ++++++++++++++++++++++++++++++++++++++++
+|  reports/项目报告.md           |   4 ++
+|  3 files changed, 130 insertions(+)
+
+*   6bdfd68 2026-12-27 Python Experiment Team  merge: 经本地模拟 Code Review 合并 feature/data-dictionary
+|\  
+| * b771ca6 2026-12-27 Reviewer B (local simulation)  docs: 补充数据口径复核记录（feature/data-dictionary）
+|/  |   
+|    README.md | 9 +++++++++
+|    1 file changed, 9 insertions(+)
+
+* 3a8b15f 2026-12-27 Python Experiment Team  chore: 移除第一轮模拟原始数据文件，仅保留真实监测数据| 
+|  data/raw/air_quality.csv | 276 ---------------------------------------------
+|  1 file changed, 276 deletions(-)
+
+* 6af7831 2026-12-27 Python Experiment Team  docs: 导出真实数据版提交历史与项目报告 Word 文档| 
+|  docs/git_history.txt  |   9 ++++++++-
+|  docs/git_log_full.txt |  48 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  reports/项目报告.docx | Bin 443716 -> 862792 bytes
+|  3 files changed, 56 insertions(+), 1 deletion(-)
+
 * 812d300 2026-12-27 Python Experiment Team  docs: 更新项目报告与 Git 协作记录（真实数据版）| 
 |  docs/Git协作记录.md |  10 ++++
 |  reports/项目报告.md | 134 +++++++++++++++++++++++++++++---------------------

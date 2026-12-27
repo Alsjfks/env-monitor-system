@@ -1,4 +1,11 @@
-* 812d300 (HEAD -> main) docs: 更新项目报告与 Git 协作记录（真实数据版）
+* f7b34c8 (HEAD -> main, origin/main, origin/HEAD) docs: 记录本地裸仓库模拟远程协作演练（clone/push/Review 模拟，非 GitHub）
+*   6bdfd68 merge: 经本地模拟 Code Review 合并 feature/data-dictionary
+|\  
+| * b771ca6 docs: 补充数据口径复核记录（feature/data-dictionary）
+|/  
+* 3a8b15f chore: 移除第一轮模拟原始数据文件，仅保留真实监测数据
+* 6af7831 docs: 导出真实数据版提交历史与项目报告 Word 文档
+* 812d300 docs: 更新项目报告与 Git 协作记录（真实数据版）
 * 40c6709 docs: 更新真实数据运行输出（8,766 行日数据、4 张图表）
 * 0d971ef test: 更新单元测试（7个用例，覆盖 IAQI/AQI、小时数校验与年度趋势）
 * c9947bd feat: 适配六站点可视化与主流程输出
