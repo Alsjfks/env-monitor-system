@@ -93,3 +93,13 @@ git push -u origin feature/analysis
 ## 6. 本次提交记录
 
 见同目录 `git_history.txt`（`git log --graph --oneline --all --decorate` 的输出）以及 `git_log_full.txt`（含每次提交的文件变更统计）。
+
+## 7. 第二轮更新：更换为真实监测数据
+
+第一轮项目使用模拟数据搭建了完整流程。第二轮在 `main` 上完成真实数据接入，并保留全部历史提交：
+
+1. 数据：下载 UCI Beijing Multi-Site Air Quality Data Set（ID 501，DOI: 10.24432/C5RK5G），从 12 个国控站点中选取 6 个（东四、天坛、奥体中心、昌平、怀柔、定陵），原始小时记录 210,384 行，数值未改动；
+2. 清洗/统计/可视化模块改写为适配真实小时数据：短缺口（≤6 小时）线性插值、日均要求有效小时数 ≥18、按 HJ 633-2012 由 PM2.5/PM10 计算颗粒物口径 AQI、年度趋势（2014—2016）；
+3. 单元测试由 6 个更新为 7 个，覆盖 IAQI/AQI 分段断点、有效小时数校验、年度趋势方向等，运行结果 `Ran 7 tests ... OK`；
+4. 输出与报告全部按真实数据重新生成，详见 `README.md`、`reports/项目报告.md` 与 `outputs/summary.json`；
+5. 提交历史用 `git log --graph --oneline --all --decorate` 导出到 `docs/git_history.txt`。
