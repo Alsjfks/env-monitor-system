@@ -1,99 +1,217 @@
 {
   "clean_report": {
-    "raw_rows": 275,
-    "bad_date": 0,
-    "duplicates_removed": 5,
-    "abnormal_values": 6,
-    "missing_cells_filled": 23,
-    "clean_rows": 270,
-    "days": 90,
-    "cities": [
-      "上海",
-      "北京",
-      "广州"
-    ]
+    "raw_rows": 210384,
+    "missing_cells_raw": 38995,
+    "missing_by_col_raw": {
+      "PM2.5": 4858,
+      "PM10": 3883,
+      "SO2": 5054,
+      "NO2": 6908,
+      "CO": 11054,
+      "O3": 6195,
+      "TEMP": 217,
+      "PRES": 213,
+      "DEWP": 219,
+      "RAIN": 217,
+      "WSPM": 177
+    },
+    "bad_time": 0,
+    "duplicates_removed": 0,
+    "abnormal_values": 0,
+    "missing_cells_after_short_interp": 18305,
+    "max_interp_hours": 6,
+    "stations": [
+      "东四",
+      "天坛",
+      "奥体中心",
+      "定陵",
+      "怀柔",
+      "昌平"
+    ],
+    "hourly_rows": 210384,
+    "hourly_start": "2013-03-01 00:00:00",
+    "hourly_end": "2017-02-28 23:00:00",
+    "station_raw_rows": {
+      "东四": 35064,
+      "天坛": 35064,
+      "奥体中心": 35064,
+      "定陵": 35064,
+      "怀柔": 35064,
+      "昌平": 35064
+    },
+    "insufficient_hour_days": 126,
+    "min_valid_hours": 18,
+    "daily_missing_before_fill": 995,
+    "daily_rows": 8766,
+    "daily_missing_after_fill": 0,
+    "days": 1461,
+    "date_start": "2013-03-01",
+    "date_end": "2017-02-28",
+    "aqi_note": "AQI 由 PM2.5、PM10 日均浓度按 HJ 633-2012 分段线性计算 IAQI 后取较大值（颗粒物口径，未纳入 O3/NO2/SO2/CO 分指数）"
   },
-  "city_summary": [
+  "station_summary": [
     {
-      "city": "广州",
-      "avg_aqi": 45.6,
-      "avg_pm25": 25.2,
-      "avg_pm10": 50.1,
-      "max_aqi": 89,
-      "good_day_ratio": 100.0,
-      "heavy_pollution_days": 0
+      "station": "定陵",
+      "avg_aqi": 91.9,
+      "avg_pm25": 66.3,
+      "avg_pm10": 84.0,
+      "max_aqi": 446,
+      "good_day_ratio": 67.1,
+      "heavy_pollution_days": 244
     },
     {
-      "city": "上海",
-      "avg_aqi": 57.1,
-      "avg_pm25": 34.9,
-      "avg_pm10": 65.8,
-      "max_aqi": 97,
-      "good_day_ratio": 100.0,
-      "heavy_pollution_days": 0
+      "station": "怀柔",
+      "avg_aqi": 95.8,
+      "avg_pm25": 69.9,
+      "avg_pm10": 92.2,
+      "max_aqi": 464,
+      "good_day_ratio": 64.0,
+      "heavy_pollution_days": 266
     },
     {
-      "city": "北京",
-      "avg_aqi": 76.4,
-      "avg_pm25": 53.5,
-      "avg_pm10": 96.3,
-      "max_aqi": 117,
-      "good_day_ratio": 94.4,
-      "heavy_pollution_days": 0
+      "station": "昌平",
+      "avg_aqi": 98.6,
+      "avg_pm25": 71.1,
+      "avg_pm10": 94.7,
+      "max_aqi": 456,
+      "good_day_ratio": 63.2,
+      "heavy_pollution_days": 275
+    },
+    {
+      "station": "天坛",
+      "avg_aqi": 111.2,
+      "avg_pm25": 82.1,
+      "avg_pm10": 106.6,
+      "max_aqi": 500,
+      "good_day_ratio": 58.0,
+      "heavy_pollution_days": 343
+    },
+    {
+      "station": "奥体中心",
+      "avg_aqi": 111.5,
+      "avg_pm25": 82.3,
+      "avg_pm10": 109.6,
+      "max_aqi": 500,
+      "good_day_ratio": 56.7,
+      "heavy_pollution_days": 348
+    },
+    {
+      "station": "东四",
+      "avg_aqi": 115.7,
+      "avg_pm25": 86.2,
+      "avg_pm10": 110.3,
+      "max_aqi": 500,
+      "good_day_ratio": 55.7,
+      "heavy_pollution_days": 369
     }
   ],
-  "monthly_aqi": [
+  "yearly_aqi": [
     {
-      "month": "2026-09",
-      "上海": 56.2,
-      "北京": 66.6,
-      "广州": 44.3
+      "year": 2013,
+      "东四": 116.9,
+      "天坛": 113.6,
+      "奥体中心": 113.0,
+      "定陵": 90.2,
+      "怀柔": 97.9,
+      "昌平": 100.2
     },
     {
-      "month": "2026-10",
-      "上海": 59.7,
-      "北京": 80.3,
-      "广州": 46.8
+      "year": 2014,
+      "东四": 119.9,
+      "天坛": 117.9,
+      "奥体中心": 119.8,
+      "定陵": 100.5,
+      "怀柔": 105.0,
+      "昌平": 110.1
     },
     {
-      "month": "2026-11",
-      "上海": 55.1,
-      "北京": 82.3,
-      "广州": 45.6
+      "year": 2015,
+      "东四": 116.5,
+      "天坛": 109.8,
+      "奥体中心": 111.1,
+      "定陵": 90.8,
+      "怀柔": 96.0,
+      "昌平": 95.6
+    },
+    {
+      "year": 2016,
+      "东四": 107.3,
+      "天坛": 101.4,
+      "奥体中心": 100.8,
+      "定陵": 85.9,
+      "怀柔": 84.5,
+      "昌平": 87.6
+    },
+    {
+      "year": 2017,
+      "东四": 130.3,
+      "天坛": 126.1,
+      "奥体中心": 119.8,
+      "定陵": 91.6,
+      "怀柔": 97.3,
+      "昌平": 105.1
     }
   ],
-  "trend_30days": {
-    "上海": {
-      "slope_per_day": -0.014,
-      "slope_per_30days": -0.43
+  "trend_2014_2016": {
+    "东四": {
+      "slope_per_year": -6.3,
+      "y2014": 119.9,
+      "y2016": 107.3,
+      "change_2014_to_2016": -12.6
     },
-    "北京": {
-      "slope_per_day": 0.255,
-      "slope_per_30days": 7.65
+    "天坛": {
+      "slope_per_year": -8.25,
+      "y2014": 117.9,
+      "y2016": 101.4,
+      "change_2014_to_2016": -16.5
     },
-    "广州": {
-      "slope_per_day": 0.041,
-      "slope_per_30days": 1.24
+    "奥体中心": {
+      "slope_per_year": -9.5,
+      "y2014": 119.8,
+      "y2016": 100.8,
+      "change_2014_to_2016": -19.0
+    },
+    "定陵": {
+      "slope_per_year": -7.3,
+      "y2014": 100.5,
+      "y2016": 85.9,
+      "change_2014_to_2016": -14.6
+    },
+    "怀柔": {
+      "slope_per_year": -10.25,
+      "y2014": 105.0,
+      "y2016": 84.5,
+      "change_2014_to_2016": -20.5
+    },
+    "昌平": {
+      "slope_per_year": -11.25,
+      "y2014": 110.1,
+      "y2016": 87.6,
+      "change_2014_to_2016": -22.5
     }
   },
   "best_worst": {
     "best_day": {
-      "date": "2026-09-17",
-      "city": "广州",
-      "aqi": 15
+      "date": "2014-10-12",
+      "station": "东四",
+      "aqi": 5
     },
     "worst_day": {
-      "date": "2026-10-21",
-      "city": "北京",
-      "aqi": 117
+      "date": "2015-12-01",
+      "station": "东四",
+      "aqi": 500
     }
   },
-  "corr_pm25_pm10": 0.921,
-  "corr_pm25_aqi": 0.944,
-  "corr_pm25_visibility_note": "相关系数仅反映线性相关，不代表因果关系；数据为模拟数据",
+  "corr_selected": {
+    "pm25_pm10": 0.916,
+    "pm25_aqi": 0.989,
+    "pm25_temp": -0.136,
+    "pm25_wspm": -0.388
+  },
+  "note": "UCI Beijing Multi-Site Air Quality 真实监测数据；AQI 为 PM2.5/PM10 颗粒物口径估算；相关系数不代表因果关系。",
   "charts": [
     "chart_monthly_aqi.png",
-    "chart_city_compare.png",
+    "chart_station_compare.png",
     "chart_correlation.png",
     "chart_daily_aqi.png"
   ]
