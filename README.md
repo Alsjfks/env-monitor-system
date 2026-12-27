@@ -32,7 +32,7 @@ env_monitor_system/
 ## 快速开始
 
 ```powershell
-$py = "C:\Users\13331\miniconda3\envs\py310\python.exe"   # 实验一创建的 py310 环境
+$py = "D:\anaconda3\envs\py310\python.exe"   # 实验一创建的 Anaconda py310 环境（Python 3.10.22）
 python main.py                                             # 全流程，约 10–30 秒，结果写入 outputs/
 python -m unittest discover -s tests -v                    # 单元测试：Ran 7 tests OK
 ```
