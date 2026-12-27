@@ -123,3 +123,23 @@ git push -u origin feature/analysis
 - 已真实执行 `git push -u origin main`：`* [new branch] main -> main`，本地 `main` 跟踪 `origin/main`，首次推送后远程 `main` 为提交 69f9939（27 次提交历史）；
 - 后续协作：从 `main` 切出功能分支 `feature/github-collaboration-docs`，新增 `.github/pull_request_template.md`、`.github/ISSUE_TEMPLATE/task.md`、`CONTRIBUTING.md` 并在 README 增加仓库链接，提交后 `git push -u origin feature/github-collaboration-docs`，通过 GitHub Pull Request 由真人 Reviewer 审查后合并。PR 及 Review 记录见下文「10. Pull Request 与 Code Review 记录」；
 - 本节起记录真实 GitHub 上的协作事实；第 7、8 节的本机演练仅作为前期流程练习保留。
+
+## 10. Pull Request 与 Code Review 记录（真实 GitHub，已完成）
+
+以下记录全部来自 GitHub REST API 的真实返回，原始 JSON 证据保存在 `docs/github_evidence/`，不是本地模拟。
+
+| 项目 | 真实记录 |
+| --- | --- |
+| 仓库 | https://github.com/Alsjfks/env-monitor-system （Public，所有者 Alsjfks） |
+| Pull Request | **#1** https://github.com/Alsjfks/env-monitor-system/pull/1 ，MERGED |
+| PR 标题 | docs: 新增 PR/Issue 模板与团队协作规范，记录真实 GitHub 仓库信息 |
+| 来源分支 → 目标分支 | feature/github-collaboration-docs → main |
+| PR 提交 | `e672906` 新增 PR/Issue 模板与协作规范（PR 模板、Issue 模板、CONTRIBUTING.md、README 仓库链接、Git 记录第 9 节）；`41390e1` 运行环境切换为 Anaconda Distribution 的 py310 环境（Python 3.10.22） |
+| 变更规模 | 5 个文件，+102 / −1 行，可自动合并、无冲突 |
+| 队友与权限 | 通过 GitHub API 邀请真实队友账号 **yuanming-123** 为 Collaborator（permission=push，201 Created）；对方接受邀请后 `GET /repos/.../collaborators/yuanming-123` 返回 204（已是 Collaborator）；PR requested_reviewers 成功加入 `yuanming-123`（201 Created） |
+| 真实 Code Review | **yuanming-123 提交 APPROVED**：review id `6520789596`，state `APPROVED`，submitted_at `2026-12-27T10:50:32Z`（北京时间 18:50:32），body = “1good” |
+| 合并 | 合并人 **Alsjfks**，merged_at `2026-12-27T10:52:14Z`（北京时间 18:52:14），merge_method=merge（保留 merge commit）；merge_commit_sha = `f7c2942b3f0fd7a88ad584bf7cf7f118e4893260`（短 `f7c2942`）；commit message 中注明 `Approved-by: yuanming-123 (GitHub review id 6520789596)` |
+| 分支清理 | 远程分支 `feature/github-collaboration-docs` 已删除（DELETE refs API 返回 204），远程只剩 `main`；本地 main 已 fast-forward 到 `f7c2942`，本地功能分支已删除 |
+| 证据文件 | `docs/github_evidence/pr1_before_merge.json`（合并前 PR 元数据 + 完整 reviews 数组）、`pr1_merge_response.json`（合并响应）、`pr1_after_merge.json`（合并后 PR 对象）、`README.md` |
+
+至此，模板、规范、真实仓库、真实 push、真实功能分支、真实 PR、真实队友 Approve、真实合并与分支清理全部闭环；第 7、8 节的本机演练仅作为前期流程练习保留。

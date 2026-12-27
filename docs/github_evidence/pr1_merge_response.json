@@ -1,0 +1,8 @@
+{
+  "http_status": 200,
+  "response": {
+    "sha": "f7c2942b3f0fd7a88ad584bf7cf7f118e4893260",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  }
+}
