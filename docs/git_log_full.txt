@@ -1,3 +1,51 @@
+* 812d300 2026-12-27 Python Experiment Team  docs: 更新项目报告与 Git 协作记录（真实数据版）| 
+|  docs/Git协作记录.md |  10 ++++
+|  reports/项目报告.md | 134 +++++++++++++++++++++++++++++---------------------
+|  2 files changed, 87 insertions(+), 57 deletions(-)
+
+* 40c6709 2026-12-27 Python Experiment Team  docs: 更新真实数据运行输出（8,766 行日数据、4 张图表）| 
+|  outputs/air_quality_clean.csv       |  271 -
+|  outputs/air_quality_clean_daily.csv | 8767 +++++++++++++++++++++++++++++++++
+|  outputs/chart_city_compare.png      |  Bin 42988 -> 0 bytes
+|  outputs/chart_correlation.png       |  Bin 107864 -> 107692 bytes
+|  outputs/chart_daily_aqi.png         |  Bin 214316 -> 349477 bytes
+|  outputs/chart_monthly_aqi.png       |  Bin 55803 -> 326596 bytes
+|  outputs/chart_station_compare.png   |  Bin 0 -> 56274 bytes
+|  outputs/city_summary.csv            |    4 -
+|  outputs/correlation.csv             |   18 +-
+|  outputs/monthly_aqi.csv             |   53 +-
+|  outputs/station_summary.csv         |    7 +
+|  outputs/summary.json                |  256 +-
+|  outputs/yearly_aqi.csv              |    6 +
+|  13 files changed, 9025 insertions(+), 357 deletions(-)
+
+* 0d971ef 2026-12-27 Python Experiment Team  test: 更新单元测试（7个用例，覆盖 IAQI/AQI、小时数校验与年度趋势）| 
+|  tests/test_core.py | 147 +++++++++++++++++++++++++++++++--------------------
+|  1 file changed, 89 insertions(+), 58 deletions(-)
+
+* c9947bd 2026-12-27 Python Experiment Team  feat: 适配六站点可视化与主流程输出| 
+|  main.py           | 68 +++++++++++++++++++++++++++++-------------------
+|  src/visualizer.py | 74 +++++++++++++++++++++++++++++------------------------
+|  2 files changed, 82 insertions(+), 60 deletions(-)
+
+* eaf9505 2026-12-27 Python Experiment Team  feat: 重写清洗与统计分析模块（真实缺失处理、日聚合、HJ633 AQI、年度趋势）| 
+|  src/analyzer.py |  74 +++++++++++++------------
+|  src/cleaner.py  | 157 ++++++++++++++++++++++++++++++++++++++++++------------
+|  src/loader.py   |   4 +-
+|  3 files changed, 166 insertions(+), 69 deletions(-)
+
+* 42c5ba5 2026-12-27 Python Experiment Team  feat: 更换为 UCI 北京多站点空气质量真实数据（6站点 210,384 条小时记录）| 
+|  README.md                                 | 131 ++++++++++++++++++----------
+|  data/raw/README.md                        |  55 ++++++++++++
+|  data/raw/air_quality_bj_hourly_raw.csv.gz | Bin 0 -> 4464864 bytes
+|  scripts/gen_data.py                       |  79 -----------------
+|  4 files changed, 138 insertions(+), 127 deletions(-)
+
+* ea9002d 2026-12-26 Python Experiment Team  docs: 同步最新 Git 提交历史导出| 
+|  docs/git_history.txt  | 4 +++-
+|  docs/git_log_full.txt | 9 +++++++++
+|  2 files changed, 12 insertions(+), 1 deletion(-)
+
 * 54a5c97 2026-12-26 Python Experiment Team  docs: 生成项目报告 Word 版| 
 |  reports/项目报告.docx | Bin 0 -> 443716 bytes
 |  1 file changed, 0 insertions(+), 0 deletions(-)
