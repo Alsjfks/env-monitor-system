@@ -1,4 +1,11 @@
-* f7b34c8 (HEAD -> main, origin/main, origin/HEAD) docs: 记录本地裸仓库模拟远程协作演练（clone/push/Review 模拟，非 GitHub）
+* 3e750ae (HEAD -> main, origin/main, origin/HEAD) docs: 记录真实 GitHub PR #1 的队友审查与合并结果（yuanming-123 APPROVED，merge f7c2942）
+*   f7c2942 Merge pull request #1 from Alsjfks/feature/github-collaboration-docs
+|\  
+| * 41390e1 docs: 运行环境切换为 Anaconda Distribution 的 py310 环境（Python 3.10.22）
+| * e672906 docs: 新增 PR/Issue 模板与协作规范，并记录真实 GitHub 仓库信息
+|/  
+* 69f9939 (local-rehearsal/main, local-rehearsal/HEAD) docs: 补充远程协作演练章节、更新项目报告与提交历史导出
+* f7b34c8 docs: 记录本地裸仓库模拟远程协作演练（clone/push/Review 模拟，非 GitHub）
 *   6bdfd68 merge: 经本地模拟 Code Review 合并 feature/data-dictionary
 |\  
 | * b771ca6 docs: 补充数据口径复核记录（feature/data-dictionary）

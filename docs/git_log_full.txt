@@ -1,3 +1,35 @@
+* 3e750ae 2026-12-27 Alsjfks  docs: 记录真实 GitHub PR #1 的队友审查与合并结果（yuanming-123 APPROVED，merge f7c2942）| 
+|  README.md                                    |   1 +
+|  docs/Git协作记录.md                          |  20 ++
+|  docs/github_evidence/README.md               |  30 ++
+|  docs/github_evidence/pr1_after_merge.json    | 371 +++++++++++++++++++++++++
+|  docs/github_evidence/pr1_before_merge.json   |  60 ++++
+|  docs/github_evidence/pr1_merge_response.json |   8 +
+|  reports/项目报告.docx                        | Bin 863430 -> 864443 bytes
+|  reports/项目报告.md                          |  22 +-
+|  8 files changed, 511 insertions(+), 1 deletion(-)
+
+*   f7c2942 2026-12-27 Alsjfks  Merge pull request #1 from Alsjfks/feature/github-collaboration-docs
+|\  
+| * 41390e1 2026-12-27 Alsjfks  docs: 运行环境切换为 Anaconda Distribution 的 py310 环境（Python 3.10.22）| | 
+| |  README.md | 2 +-
+| |  1 file changed, 1 insertion(+), 1 deletion(-)
+
+| * e672906 2026-12-27 Alsjfks  docs: 新增 PR/Issue 模板与协作规范，并记录真实 GitHub 仓库信息
+|/  |   
+|    .github/ISSUE_TEMPLATE/task.md   | 21 +++++++++++++++++++
+|    .github/pull_request_template.md | 31 ++++++++++++++++++++++++++++
+|    CONTRIBUTING.md                  | 40 ++++++++++++++++++++++++++++++++++++
+|    README.md                        |  1 +
+|    docs/Git协作记录.md              |  8 ++++++++
+|    5 files changed, 101 insertions(+)
+
+* 69f9939 2026-12-27 Python Experiment Team  docs: 补充远程协作演练章节、更新项目报告与提交历史导出| 
+|  docs/git_history.txt  |   9 ++++++++-
+|  docs/git_log_full.txt |  23 +++++++++++++++++++++++
+|  reports/项目报告.docx | Bin 862792 -> 863430 bytes
+|  3 files changed, 31 insertions(+), 1 deletion(-)
+
 * f7b34c8 2026-12-27 Python Experiment Team  docs: 记录本地裸仓库模拟远程协作演练（clone/push/Review 模拟，非 GitHub）| 
 |  docs/Git协作记录.md           |  12 +++++
 |  docs/git_remote_rehearsal.txt | 114 ++++++++++++++++++++++++++++++++++++++++
