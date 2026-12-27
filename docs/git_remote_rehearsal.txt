@@ -1,0 +1,114 @@
+Git 远程协作流程演练记录（本机裸仓库模拟远程；非真实 GitHub）
+========================================================================
+
+[.] $ git init --bare -b main env_monitor_system.git
+Initialized empty Git repository in D:/python作业/实验_Python编程基础/实验四_Git协作与小型项目开发/远程仓库演练/env_monitor_system.git/
+  -> exit 0
+
+[..\env_monitor_system] $ git remote add origin D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git
+  -> exit 0
+
+[..\env_monitor_system] $ git remote -v
+origin	D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git (fetch)
+origin	D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git (push)
+  -> exit 0
+
+[..\env_monitor_system] $ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git
+ * [new branch]      main -> main
+  -> exit 0
+
+[.] $ git clone D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git reviewer_clone
+Cloning into 'reviewer_clone'...
+done.
+  -> exit 0
+
+[reviewer_clone] $ git config user.name Reviewer B (local simulation)
+  -> exit 0
+
+[reviewer_clone] $ git config user.email reviewer.b@example.local
+  -> exit 0
+
+[reviewer_clone] $ git config core.quotepath false
+  -> exit 0
+
+[reviewer_clone] $ git switch -c feature/data-dictionary
+Switched to a new branch 'feature/data-dictionary'
+  -> exit 0
+
+[reviewer_clone] $ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+  -> exit 0
+
+[reviewer_clone] $ git commit -m docs: 补充数据口径复核记录（feature/data-dictionary）
+[feature/data-dictionary b771ca6] docs: 补充数据口径复核记录（feature/data-dictionary）
+ 1 file changed, 9 insertions(+)
+  -> exit 0
+
+[reviewer_clone] $ git push -u origin feature/data-dictionary
+branch 'feature/data-dictionary' set up to track 'origin/feature/data-dictionary'.
+To D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git
+ * [new branch]      feature/data-dictionary -> feature/data-dictionary
+  -> exit 0
+
+[..\env_monitor_system] $ git fetch origin
+From D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system
+ * [new branch]      feature/data-dictionary -> origin/feature/data-dictionary
+  -> exit 0
+
+[..\env_monitor_system] $ git log --oneline main..origin/feature/data-dictionary
+b771ca6 docs: 补充数据口径复核记录（feature/data-dictionary）
+  -> exit 0
+
+[..\env_monitor_system] $ git diff --stat main origin/feature/data-dictionary
+README.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+  -> exit 0
+
+[..\env_monitor_system] $ git merge --no-ff origin/feature/data-dictionary -m merge: 经本地模拟 Code Review 合并 feature/data-dictionary
+Merge made by the 'ort' strategy.
+ README.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+  -> exit 0
+
+[..\env_monitor_system] $ git push origin main
+To D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git
+   3a8b15f..6bdfd68  main -> main
+  -> exit 0
+
+[reviewer_clone] $ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+  -> exit 0
+
+[reviewer_clone] $ git pull
+Updating 3a8b15f..6bdfd68
+Fast-forward
+ README.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+From D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system
+   3a8b15f..6bdfd68  main       -> origin/main
+  -> exit 0
+
+[reviewer_clone] $ git push origin --delete feature/data-dictionary
+To D:\python作业\实验_Python编程基础\实验四_Git协作与小型项目开发\远程仓库演练\env_monitor_system.git
+ - [deleted]         feature/data-dictionary
+  -> exit 0
+
+[reviewer_clone] $ git fetch --prune
+  -> exit 0
+
+[reviewer_clone] $ git branch -a
+feature/data-dictionary
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  -> exit 0
+
+[reviewer_clone] $ git log --oneline --decorate -3
+6bdfd68 (HEAD -> main, origin/main, origin/HEAD) merge: 经本地模拟 Code Review 合并 feature/data-dictionary
+b771ca6 (feature/data-dictionary) docs: 补充数据口径复核记录（feature/data-dictionary）
+3a8b15f chore: 移除第一轮模拟原始数据文件，仅保留真实监测数据
+  -> exit 0
+

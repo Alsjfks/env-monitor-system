@@ -103,3 +103,15 @@ git push -u origin feature/analysis
 3. 单元测试由 6 个更新为 7 个，覆盖 IAQI/AQI 分段断点、有效小时数校验、年度趋势方向等，运行结果 `Ran 7 tests ... OK`；
 4. 输出与报告全部按真实数据重新生成，详见 `README.md`、`reports/项目报告.md` 与 `outputs/summary.json`；
 5. 提交历史用 `git log --graph --oneline --all --decorate` 导出到 `docs/git_history.txt`。
+
+## 8. 本机裸仓库模拟远程的协作演练（clone / push / PR 模拟；非 GitHub）
+
+当前环境访问 github.com 超时，也没有团队 GitHub 账号，因此无法在 GitHub 上真实创建团队仓库。为把大纲要求的 `clone / push / Pull Request / Code Review` 流程真正跑一遍，本机用 **bare 裸仓库充当远程**完成了如下演练（完整命令与输出见 `docs/git_remote_rehearsal.txt`）：
+
+- 远程（模拟）：`远程仓库演练/env_monitor_system.git`（`git init --bare -b main`）；实际项目 `origin` 指向它并 `git push -u origin main`；
+- 克隆：`git clone .../env_monitor_system.git reviewer_clone` 得到“队友 B（本地模拟）”的独立工作副本，配置其本地身份 Reviewer B (local simulation) <reviewer.b@example.local>；
+- 功能分支：在克隆中 `git switch -c feature/data-dictionary`，在 README 补充「数据口径复核记录」，`git add / git commit` 后 `git push -u origin feature/data-dictionary`；
+- 审查合并：实际项目 `git fetch origin`，`git log --oneline main..origin/feature/data-dictionary` 与 `git diff --stat main origin/feature/data-dictionary` 查看变更（README.md +9 行），确认单元测试 7/7 通过后 `git merge --no-ff origin/feature/data-dictionary` 并 `git push origin main`；
+- 清理与同步：克隆中 `git switch main && git pull` 同步合并结果，`git push origin --delete feature/data-dictionary` 删除远程功能分支，`git fetch --prune` 后远程只剩 `origin/main`。
+
+> 必须说明：这是**本机裸仓库模拟远程**的流程演练，不是真实 GitHub 协作；没有 GitHub 网页上的 Pull Request、队友在线 Review 或分支保护。GitHub 上的对应操作即：Push 功能分支后在网页发起 PR、Reviewer 在 Files changed 评论并 Approve、点击 Merge，再 Delete branch。
